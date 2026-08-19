@@ -7,21 +7,11 @@ export class VersionService {
   constructor() {}
 
   async getVersion() {
-    const url = `https://api.github.com/repos/docmost/docmost/releases/latest`;
-
-    let latestVersion = 0;
-    try {
-      const response = await fetch(url);
-      if (!response.ok) return;
-      const data = await response.json();
-      latestVersion = data?.tag_name?.replace('v', '');
-    } catch (err) {
-      /* empty */
-    }
-
+    // Outbound version check has been disabled. No external request is made;
+    // only the bundled package version is reported.
     return {
       currentVersion: packageJson?.version,
-      latestVersion: latestVersion,
+      latestVersion: packageJson?.version,
       releaseUrl: 'https://github.com/docmost/docmost/releases',
     };
   }
